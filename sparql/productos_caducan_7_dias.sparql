@@ -1,0 +1,9 @@
+PREFIX inv: <http://www.ejemplo.org/inventario#>
+
+SELECT ?producto ?dias
+WHERE {
+  ?producto a inv:Producto .
+  ?producto inv:diasRestantes ?dias .
+  FILTER(?dias <= 7)
+}
+ORDER BY ?dias

@@ -1,0 +1,666 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/carlos/ontologies/2025/11/untitled-ontology-24/"
+     xml:base="http://www.semanticweb.org/carlos/ontologies/2025/11/untitled-ontology-24/"
+     xmlns:inv="http://www.ejemplo.org/inventario#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.ejemplo.org/inventario#"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#cumpleCriterio -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#cumpleCriterio">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#CriterioSostenibilidad"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#perteneceAProducto -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#perteneceAProducto">
+        <owl:inverseOf rdf:resource="http://www.ejemplo.org/inventario#tieneLote"/>
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#tieneEnvase -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#tieneEnvase">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#Envase"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#tieneEtiquetaSostenibilidad -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#tieneEtiquetaSostenibilidad">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#tieneLote -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#tieneLote">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#tieneMedidaInventario -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#tieneMedidaInventario">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#MedidaInventario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#tieneProveedor -->
+
+    <owl:ObjectProperty rdf:about="http://www.ejemplo.org/inventario#tieneProveedor">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+        <rdfs:range rdf:resource="http://www.ejemplo.org/inventario#Proveedor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#cantidadEnStock -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#cantidadEnStock">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#MedidaInventario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#diasRestantes -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#diasRestantes">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+        <rdfs:comment>Número de días restantes hasta la caducidad, calculado durante el proceso ETL a partir de la fecha de caducidad del lote.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#fechaCaducidad -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#fechaCaducidad">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#huellaCO2 -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#huellaCO2">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#indiceRotacion -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#indiceRotacion">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#MedidaInventario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#mermaHistorica -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#mermaHistorica">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#precio -->
+
+    <owl:DatatypeProperty rdf:about="http://www.ejemplo.org/inventario#precio">
+        <rdfs:domain rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#BajoImpactoEnergetico -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#BajoImpactoEnergetico">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#CriterioSostenibilidad"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Biodegradable -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Biodegradable">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#CriterioSostenibilidad"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#CertificacionEco -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#CertificacionEco">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#CriterioSostenibilidad"/>
+        <rdfs:comment>Representa certificaciones o etiquetas relacionadas con criterios de sostenibilidad ambiental del producto.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#CriterioSostenibilidad -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#CriterioSostenibilidad">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#Producto"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#cumpleCriterio"/>
+                        <owl:someValuesFrom rdf:resource="http://www.ejemplo.org/inventario#Reciclable"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Envase -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Envase"/>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#EnvaseNoReciclable -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#EnvaseNoReciclable">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Envase"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#EnvaseReciclable -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#EnvaseReciclable">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Envase"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#EtiquetaSostenibilidad -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Lote -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Lote">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#perteneceAProducto"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#tieneProveedor"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.ejemplo.org/inventario#Proveedor"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#MedidaInventario -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#MedidaInventario"/>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Producto -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Producto">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#tieneEnvase"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.ejemplo.org/inventario#Envase"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProductoAltaHuella -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProductoAltaHuella">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#Producto"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#huellaCO2"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">5.0</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProductoBajaRotacion -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProductoBajaRotacion">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#Producto"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#indiceRotacion"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</xsd:maxInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProductoEnRiesgo -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProductoEnRiesgo">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProductoProblema -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProductoProblema">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#ProductoAltaHuella"/>
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#ProductoBajaRotacion"/>
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#ProductoEnRiesgo"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProductoSostenible -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProductoSostenible">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ejemplo.org/inventario#Producto"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.ejemplo.org/inventario#cumpleCriterio"/>
+                        <owl:someValuesFrom rdf:resource="http://www.ejemplo.org/inventario#Reciclable"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Proveedor -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Proveedor"/>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorInternacional -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProveedorInternacional">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Proveedor"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorLocal -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProveedorLocal">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Proveedor"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorNacional -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#ProveedorNacional">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#Proveedor"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Reciclable -->
+
+    <owl:Class rdf:about="http://www.ejemplo.org/inventario#Reciclable">
+        <rdfs:subClassOf rdf:resource="http://www.ejemplo.org/inventario#CriterioSostenibilidad"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#BajoImpacto -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#BajoImpacto">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Bio -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Bio">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Biodegradable -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Biodegradable">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Brick -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Brick">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EnvaseReciclable"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Carton -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Carton">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EnvaseReciclable"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#LecheEco1L -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#LecheEco1L">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cumpleCriterio rdf:resource="http://www.ejemplo.org/inventario#critReciclable"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">40</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">8</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">7</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Lote001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Lote001">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+        <inv:perteneceAProducto rdf:resource="http://www.ejemplo.org/inventario#P001_Leche"/>
+        <inv:tieneProveedor rdf:resource="http://www.ejemplo.org/inventario#ProveedorA"/>
+        <inv:fechaCaducidad rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-10-05</inv:fechaCaducidad>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Lote002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Lote002">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Lote"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P001_Leche -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P001_Leche">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cumpleCriterio rdf:resource="http://www.ejemplo.org/inventario#certEco1"/>
+        <inv:tieneEnvase rdf:resource="http://www.ejemplo.org/inventario#Brick"/>
+        <inv:tieneEtiquetaSostenibilidad rdf:resource="http://www.ejemplo.org/inventario#Reciclable"/>
+        <inv:tieneLote rdf:resource="http://www.ejemplo.org/inventario#Lote001"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">50</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">7</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P002_Yogur -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P002_Yogur">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">80</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">5</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P003_Manzana -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P003_Manzana">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">240</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.2</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P004_Pasta -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P004_Pasta">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">50</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">400</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.1</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P005_Zumo -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P005_Zumo">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">90</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">300</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">5</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#P006_Galletas -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#P006_Galletas">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Producto"/>
+        <inv:cantidadEnStock rdf:datatype="http://www.w3.org/2001/XMLSchema#int">60</inv:cantidadEnStock>
+        <inv:diasRestantes rdf:datatype="http://www.w3.org/2001/XMLSchema#int">200</inv:diasRestantes>
+        <inv:huellaCO2 rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4</inv:huellaCO2>
+        <inv:indiceRotacion rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.6</inv:indiceRotacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Plastico -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Plastico">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EnvaseNoReciclable"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorA -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#ProveedorA">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#ProveedorLocal"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorB -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#ProveedorB">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#ProveedorNacional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#ProveedorC -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#ProveedorC">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#ProveedorInternacional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Reciclable -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Reciclable">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EtiquetaSostenibilidad"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#Vidrio -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#Vidrio">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#EnvaseReciclable"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#certEco1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#certEco1">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#CertificacionEco"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.ejemplo.org/inventario#critReciclable -->
+
+    <owl:NamedIndividual rdf:about="http://www.ejemplo.org/inventario#critReciclable">
+        <rdf:type rdf:resource="http://www.ejemplo.org/inventario#Reciclable"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

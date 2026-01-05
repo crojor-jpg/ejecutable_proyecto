@@ -1,0 +1,131 @@
+@prefix inv: <http://www.ejemplo.org/inventario#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+inv:CertEco_Bio a inv:CertificacionEco .
+
+inv:Envase_Vidrio a inv:Envase ;
+    inv:material "Vidrio" ;
+    inv:reciclable true .
+
+inv:Lote_L001 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-03"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P001 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorA .
+
+inv:Lote_L002 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-06"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P002 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorB .
+
+inv:Lote_L003 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-05"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P003 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorC .
+
+inv:Lote_L004 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-15"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P004 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorD .
+
+inv:Lote_L005 a inv:Lote ;
+    inv:fechaCaducidad "2026-02-10"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P005 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorA .
+
+inv:Lote_L006 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-02"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P006 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorE .
+
+inv:Lote_L007 a inv:Lote ;
+    inv:fechaCaducidad "2026-01-20"^^xsd:date ;
+    inv:perteneceAProducto inv:Producto_P007 ;
+    inv:tieneProveedor inv:Proveedor_ProveedorF .
+
+inv:Envase_Cartón a inv:Envase ;
+    inv:material "Cartón" ;
+    inv:reciclable true .
+
+inv:Envase_Malla a inv:Envase ;
+    inv:material "Plástico" ;
+    inv:reciclable true .
+
+inv:Envase_Plástico a inv:Envase ;
+    inv:material "Plástico" ;
+    inv:reciclable false .
+
+inv:Envase_Plástico_reciclable a inv:Envase ;
+    inv:material "Plástico" ;
+    inv:reciclable true .
+
+inv:Producto_P001 a inv:Producto ;
+    inv:categoria "Lácteos" ;
+    inv:huellaCO2 "7.0"^^xsd:float ;
+    inv:indiceRotacion "0.25"^^xsd:float ;
+    inv:nombreProducto "Leche entera 1L" ;
+    inv:tieneEnvase inv:Envase_Brick .
+
+inv:Producto_P002 a inv:Producto ;
+    inv:categoria "Lácteos" ;
+    inv:huellaCO2 "3.0"^^xsd:float ;
+    inv:indiceRotacion "0.45"^^xsd:float ;
+    inv:nombreProducto "Yogur natural 125g" ;
+    inv:tieneEnvase inv:Envase_Plástico_reciclable .
+
+inv:Producto_P003 a inv:Producto ;
+    inv:categoria "Fruta" ;
+    inv:huellaCO2 "1.2"^^xsd:float ;
+    inv:indiceRotacion "0.35"^^xsd:float ;
+    inv:nombreProducto "Manzana Golden 1kg" ;
+    inv:tieneEnvase inv:Envase_Malla .
+
+inv:Producto_P004 a inv:Producto ;
+    inv:categoria "Secos" ;
+    inv:huellaCO2 "2.0"^^xsd:float ;
+    inv:indiceRotacion "0.3"^^xsd:float ;
+    inv:nombreProducto "Pasta integral 500g" ;
+    inv:tieneEnvase inv:Envase_Plástico .
+
+inv:Producto_P005 a inv:Producto ;
+    inv:categoria "Bebidas" ;
+    inv:huellaCO2 "4.0"^^xsd:float ;
+    inv:indiceRotacion "0.55"^^xsd:float ;
+    inv:nombreProducto "Zumo de naranja 1L" ;
+    inv:tieneEnvase inv:Envase_Brick .
+
+inv:Producto_P006 a inv:Producto ;
+    inv:categoria "Secos" ;
+    inv:huellaCO2 "3.0"^^xsd:float ;
+    inv:indiceRotacion "0.2"^^xsd:float ;
+    inv:nombreProducto "Galletas integrales 300g" ;
+    inv:tieneEnvase inv:Envase_Cartón .
+
+inv:Producto_P007 a inv:Producto ;
+    inv:categoria "Lácteos" ;
+    inv:huellaCO2 "6.5"^^xsd:float ;
+    inv:indiceRotacion "0.3"^^xsd:float ;
+    inv:nombreProducto "Leche ecológica 1L" ;
+    inv:tieneEnvase inv:Envase_Brick .
+
+inv:Proveedor_ProveedorB a inv:Proveedor ;
+    inv:nombreProveedor "Danone" .
+
+inv:Proveedor_ProveedorC a inv:Proveedor ;
+    inv:nombreProveedor "Frutas del Norte" .
+
+inv:Proveedor_ProveedorD a inv:Proveedor ;
+    inv:nombreProveedor "Barilla" .
+
+inv:Proveedor_ProveedorE a inv:Proveedor ;
+    inv:nombreProveedor "Gullón" .
+
+inv:Proveedor_ProveedorF a inv:Proveedor ;
+    inv:nombreProveedor "Pascual" .
+
+inv:Proveedor_ProveedorA a inv:Proveedor ;
+    inv:nombreProveedor "Leyma" .
+
+inv:Envase_Brick a inv:Envase ;
+    inv:material "Cartón" ;
+    inv:reciclable true .
+
